@@ -453,7 +453,7 @@ function member(id) {
     : { id: 'unk', name: '???', hp: 40, max: 40, atk: 10, col: '#7d93cc', bar: '#4fb3a9', barLost: '#1e4542', acts: ['살펴보기', '말 걸기'], fx: 70, fy: 126, flash: 0 };
 }
 // battle music (user's track), looped while a battle is on
-const BGM = new Audio('bgm/first_battle.mp3?v=' + BUILD); BGM.loop = true; BGM.preload = 'auto';
+const BGM = new Audio('art/bgm/first_battle.mp3?v=' + BUILD); BGM.loop = true; BGM.preload = 'auto';
 const bgmVol = () => 0.7 * VOL.bgm / 10;
 let bgmFading = false;
 // prologue ambience (user): a quiet, slightly wrong low hum ("우우웅") until the anomaly appears. Synthesised, no file.
