@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILLUSION · 파트 0 체험판</title>
+<meta name="claude:search" content="A playable browser demo of an original pixel-art RPG prologue in Korean. Explore ruins inside a computer-born world, watch a person turn into a glitch monster, team up with a companion and fight turn-based battles by reading the enemy's afterimages and dodging with quick WASD timing bars. Dark purple pixel look inside a monitor-style frame, with keyboard and touch controls; similar in genre to Deltarune-like RPGs.">
+<link rel="stylesheet" href="font.css">
+<style>
+:root{color-scheme:dark;--bg:#120c1a;--ink:#e9defc;--soft:#a08cc8;--lilac:#d9b8ff;--edge:#2b2140}
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;background:#000;color:var(--ink);font:15px/1.5 Galmuri11,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:8px 16px;overflow-x:clip}
+h1{font-size:20px;margin:0 0 2px;color:var(--lilac);font-weight:400}
+p{margin:0 0 8px;color:var(--soft);font-size:13px;text-align:center}
+.monitor{width:min(100%,960px,calc((100vh - 60px) * 4 / 3 + 28px));background:#2b2140;border-radius:14px;padding:14px 14px 10px;box-shadow:0 0 0 2px #3d2f5c,0 20px 60px #0008}
+canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#130e1b;border-radius:4px}
+.scr{position:relative}
+#lids{position:absolute;inset:0;pointer-events:none;border-radius:4px}
+.led{display:flex;justify-content:space-between;color:#7c6aa3;font-size:12px;padding-top:8px}
+.led i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a5cd6;box-shadow:0 0 8px #b88cff;margin-right:6px}
+.pad{display:flex;justify-content:space-between;align-items:center;width:min(100%,520px);margin-top:16px;gap:16px}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px}
+button{font:inherit;font-size:16px;color:var(--ink);background:#2b2140;border:2px solid #4a3a6e;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+button.on,button:active{background:#8a5cd6;color:#1b1228}
+button:focus-visible{outline:2px solid var(--lilac)}
+.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+.ab{display:flex;gap:12px}.ab button{width:64px;height:64px;border-radius:50%}
+.fs{font-size:12px;padding:0 8px;border-radius:6px;margin-left:8px}
+.monitor:fullscreen{width:100vw;height:100vh;max-width:none;border-radius:0;padding:0;background:#000;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.monitor:fullscreen .scr{width:min(100vw,calc(100vh * 4 / 3))}
+.monitor:fullscreen canvas{width:100%;height:auto;border-radius:0}
+.monitor:fullscreen .scr{position:relative}
+#lids{position:absolute;inset:0;pointer-events:none;border-radius:4px}
+.led{display:none}
+@media(hover:hover) and (pointer:fine){.pad{display:none}}
+.monitor{background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+canvas{border-radius:0!important}
+</style>
+</head>
+<body>
+<div class="monitor">
+  <div class="scr"><canvas id="screen" width="320" height="240" tabindex="0"></canvas><div id="lids"></div></div>
+  <div class="led"><span><i></i>체험판 · 브라우저판</span><span>C 상태창 · 문 아이콘: 전투에서 나가기<button class="fs" id="fs" type="button">전체화면 (F)</button></span></div>
+</div>
+<div class="pad">
+  <div class="dpad">
+    <button class="up" data-k="up" aria-label="위">▲</button>
+    <button class="left" data-k="left" aria-label="왼쪽">◀</button>
+    <button class="down" data-k="down" aria-label="아래">▼</button>
+    <button class="right" data-k="right" aria-label="오른쪽">▶</button>
+  </div>
+  <div class="ab">
+    <button data-k="no" aria-label="X 취소">X</button>
+    <button data-k="ok" aria-label="Z 결정">Z</button>
+  </div>
+</div>
+<script>
+(function(){const m=document.querySelector('.monitor');const go=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(m.requestFullscreen)m.requestFullscreen().catch(()=>{});};
+document.getElementById('fs').addEventListener('click',e=>{go();document.getElementById('screen').focus();});
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat)go();});})();
+</script>
+<script src="game.js?v=20261213y"></script>
+</body>
+</html>

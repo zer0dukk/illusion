@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILLUSION · 파트 0</title>
+<link rel="stylesheet" href="font.css">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#d9b8ff;font:16px Galmuri11,system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+button{font:inherit;font-size:18px;color:#fff;background:#000;border:2px solid #662d99;padding:10px 28px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#fff;outline:none}
+p{margin:0;color:#7a5aa8;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<button id="go" autofocus>게임 시작</button>
+<p>게임은 새 창에서 열려요. 게임 안에서 ESC를 3초 누르면 창이 닫혀요.</p>
+<script>
+document.getElementById('go').addEventListener('click', () => {
+  const w = window.open('game.html', 'illusion', 'popup,width=' + screen.availWidth + ',height=' + screen.availHeight + ',left=0,top=0');
+  if (!w) location.href = 'game.html';   // popup blocked: open in this tab
+});
+</script>
+</body>
+</html>
